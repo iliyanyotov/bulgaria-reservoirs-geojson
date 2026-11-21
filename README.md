@@ -17,6 +17,7 @@ One `data/<slug>.geojson` file per reservoir. Each is a single GeoJSON `Feature`
 - **Coordinates** are `[longitude, latitude]` in WGS84, at 7 decimal places (~1 cm precision).
 - **Geometry is always `Polygon`**, never `MultiPolygon`. Where OSM maps a reservoir as several disconnected outer rings, only the largest is kept.
 - **Inner rings are preserved** and represent islands inside the reservoir (13 of the 52 files have them).
+- **Ring winding follows the [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946#section-3.1.6) right-hand rule**: exterior rings run counter-clockwise and inner rings clockwise, so renderers that depend on ring direction, such as d3-geo, draw them correctly.
 - **Properties are intentionally empty** (`{}`). This dataset is geometry only. Names, basin codes, capacities, and daily volumes are not included here; join on the filename slug if you need to attach them from another source.
 
 ## Validation
