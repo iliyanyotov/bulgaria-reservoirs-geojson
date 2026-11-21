@@ -2,3 +2,6 @@
 
 # misc
 .DS_Store
+
+# local tooling (validator, scripts), kept out of the repo
+scripts/
